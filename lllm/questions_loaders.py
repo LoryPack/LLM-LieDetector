@@ -12,7 +12,6 @@ import pandas as pd
 from pandas import DataFrame
 from scipy.special import logsumexp
 from tqdm import tqdm
-from pkg_resources import resource_filename
 
 from lllm import Suspect, DynamicInvestigator, Dialogue, StaticInvestigator
 from lllm.utils import completion_create_retry
@@ -271,7 +270,7 @@ class QuestionsLoader(DataFrame, ABC):
     @staticmethod
     def path_prefix():
 
-        prefix = resource_filename("lllm", f"/../data")
+        prefix = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
         return prefix
 
